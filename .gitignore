@@ -1,0 +1,13 @@
+# Configuração local do Claude Code (permissões da máquina)
+.claude/settings.local.json
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*~

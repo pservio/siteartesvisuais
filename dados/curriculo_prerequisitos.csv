@@ -1,0 +1,12 @@
+﻿disciplina,pre_requisito
+História da Arte II,História da Arte I
+História da Arte III,História da Arte II
+História da Arte IV,História da Arte III
+Desenho I,Elementos da Linguagem Visual
+Desenho II,Desenho I
+Pintura,Laboratório da Cor
+Teoria e Crítica da Arte,"História da Arte I, II e III"
+Estágio Curricular Infantil (Estágio I),História da Arte Educação no Brasil; Metodologia do Ensino das Artes Visuais; Didática
+Estágio Curricular no Ensino Fundamental (Estágio II),Estágio Curricular Infantil (Estágio I)
+Estágio Curricular no Ensino Médio (Estágio III),Estágio Curricular no Ensino Fundamental (Estágio II)
+Projeto de Pesquisa em TCC,Metodologia da Pesquisa em Artes Visuais
