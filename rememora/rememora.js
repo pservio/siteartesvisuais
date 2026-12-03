@@ -4,7 +4,7 @@
 
   /* ID da planilha DO SITE (a pública, não a de trabalho). Enquanto estiver
      vazio, a página usa dados-previa.json. Ver planilha-instrucoes.md. */
-  var SHEET_ID = "";
+  var SHEET_ID = "1revs_TAWS8SX-_DKebRRBHyjZrsh4W1yEGlKM-zxIa8";
   var POR_PAINEL = 6;
 
   var raiz = document.documentElement;
