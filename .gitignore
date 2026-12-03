@@ -6,8 +6,20 @@
 Thumbs.db
 desktop.ini
 
+# Fotos originais do REMEMORA (pesadas e sem autorização confirmada)
+rememora/img/originais/
+rememora/img/pendentes/
+rememora/legendas-fotos*.xlsx
+rememora/planilha-trabalho*.xlsx
+# nenhuma foto vai para o repositório: o site as lê do Drive, só as autorizadas
+rememora/img/fotos/
+~$*
+
 # Editores / IDEs
 .vscode/
 .idea/
 *.swp
 *~
+# fundos feitos de foto ainda sem autorizacao; arquivos de edicao
+rememora/fundo*.png
+*.psd

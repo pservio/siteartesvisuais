@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>R.E.M.E.M.O.R.A. — 50 anos de Artes Visuais · UFMA (prévia)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="rememora.css?v=1" />
+</head>
+<body>
+
+<header class="barra">
+  <a class="barra__voltar" href="../index.html">← Site do curso</a>
+  <p class="barra__previa"><strong>Prévia em construção</strong> <span id="resumo">carregando…</span></p>
+  <div class="barra__progresso" aria-hidden="true"><span id="progresso"></span></div>
+</header>
+
+<main class="area" id="area">
+  <div class="palco" id="palco">
+    <div class="trilho" id="trilho">
+
+      <section class="painel painel--creme abertura" id="abertura" aria-labelledby="titulo">
+        <img class="abertura__logo" src="img/logo.png" alt="Logo: 50 anos, com uma câmera fotográfica" width="560" height="419" />
+        <h1 id="titulo">R.E.M.E.M.O.R.A.</h1>
+        <p class="abertura__sub">50 anos de arte, memórias e permanência<br />Licenciatura em Artes Visuais · UFMA</p>
+        <a class="botao" href="#projeto">Percorrer a história →</a>
+      </section>
+
+      <section class="painel painel--vinho projeto" id="projeto" aria-label="O projeto">
+        <div>
+          <p class="rotulo">O projeto</p>
+          <h2>Como preservar uma história que continua sendo construída?</h2>
+          <p>O REMEMORA reúne pesquisa documental, relatos em vídeo e ações artísticas para recuperar memórias e reconhecer trajetórias da formação artística na UFMA.</p>
+        </div>
+        <div>
+          <p class="rotulo">Os oito pilares</p>
+          <ul class="pilares">
+            <li><b>R</b>egistros</li>
+            <li><b>E</b>xperiência</li>
+            <li><b>M</b>emórias</li>
+            <li><b>E</b>cos</li>
+            <li><b>M</b>arcas</li>
+            <li><b>O</b>lhares</li>
+            <li><b>R</b>eminiscência</li>
+            <li><b>A</b>rte</li>
+          </ul>
+        </div>
+        <div>
+          <p class="rotulo">Três frentes</p>
+          <h3>Audiovisual</h3>
+          <p>produz e publica relatos em vídeo.</p>
+          <h3>Memorial</h3>
+          <p>pesquisa documentos e prepara uma publicação comemorativa.</p>
+          <h3>Expografia</h3>
+          <p>cria a exposição e realiza a Aula da Saudade.</p>
+        </div>
+      </section>
+
+      <!-- Grade de fotos e entrevistas: montadas por rememora.js a partir da planilha -->
+
+      <section class="painel painel--vinho agenda" id="agenda" aria-label="Agenda e contato">
+        <div>
+          <p class="rotulo">Agenda</p>
+          <article>
+            <span class="selo">Realizado</span>
+            <h2>Cortejo “Entre a Celebração e o Esquecimento”</h2>
+            <p>22 de outubro de 2026 · Hall do CCH → Núcleo de Artes da UFMA</p>
+            <p class="pendencia">Faltam fotos do cortejo</p>
+          </article>
+          <article>
+            <span class="selo selo--destaque" data-evento="2026-12-11">Próximo evento</span>
+            <h2>Exposição “R.E.M.E.M.O.R.A.: 50 Anos de Arte, Memórias e Permanência”</h2>
+            <p>11 de dezembro de 2026 · Eira Ateliê, São Luís (MA)</p>
+          </article>
+        </div>
+        <div>
+          <p class="rotulo">Encerramento e contato</p>
+          <h2 class="caixa-alta">A memória não termina no passado.</h2>
+          <p>Ela nos ajuda a compreender o presente e a pensar os caminhos que ainda podem ser construídos.</p>
+          <p>Tem lembranças, fotos ou documentos do curso? Conte com a gente.</p>
+          <p class="pendencia">Confirmar se o projeto quer receber material</p>
+          <p>Contato: <a href="mailto:labcult50@gmail.com">labcult50@gmail.com</a> · Instagram <a href="https://www.instagram.com/rememora50anos" target="_blank" rel="noopener">@rememora50anos</a></p>
+          <a class="botao botao--cheio" href="../index.html">← voltar ao site do curso</a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<nav class="setas" aria-label="Navegar entre os painéis">
+  <button type="button" id="anterior" aria-label="Painel anterior">←</button>
+  <span id="contador" aria-live="polite"></span>
+  <button type="button" id="proximo" aria-label="Próximo painel">→</button>
+</nav>
+
+<script src="rememora.js?v=1"></script>
+</body>
+</html>
