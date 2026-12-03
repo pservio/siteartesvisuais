@@ -29,6 +29,29 @@
     return m ? m[1] : "";
   }
 
+  /* ---------- chegada na tela ---------- */
+  /* O que entra na tela surge em sequência, da esquerda para a direita. */
+  var vistos = "IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    new IntersectionObserver(function (itens) {
+      itens.filter(function (i) { return i.isIntersecting; })
+        .sort(function (a, b) {
+          return a.boundingClientRect.left - b.boundingClientRect.left || a.boundingClientRect.top - b.boundingClientRect.top;
+        })
+        .forEach(function (i, k) {
+          var passo = i.target.classList.contains("foto") ? 0.07 : 0.18;
+          i.target.style.animationDelay = Math.min(k * passo, 1) + "s";
+          i.target.classList.replace("espera", "chegou");
+          vistos.unobserve(i.target);
+        });
+    }, { threshold: 0.15 });
+  function aoChegar(alvo) {
+    if (!vistos) return;
+    alvo.classList.add("espera");
+    vistos.observe(alvo);
+  }
+  document.querySelectorAll(".projeto > div:not(.fundo), .agenda > div:not(.fundo)").forEach(aoChegar);
+
   /* ---------- dados ---------- */
   function aba(nome) {
     var url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
@@ -115,7 +138,7 @@
     var sec = el("section", "painel grade");
     sec.id = "fotos";
     sec.setAttribute("aria-label", anos.length ? "Linha do tempo: " + anos[0] + " a " + anos[anos.length - 1] : "Fotos");
-    visiveis.forEach(function (f) { sec.appendChild(cartao(f)); });
+    visiveis.forEach(function (f) { var c = cartao(f); sec.appendChild(c); aoChegar(c); });
     trilho.insertBefore(sec, agenda);
   }
 
@@ -164,8 +187,12 @@
     lista.forEach(function (e) {
       var ok = sim(e.autorizado);
       var video = ok ? youtubeId(e.youtube) : "";
-      var sec = el("section", "painel painel--creme entrevista");
+      var sec = el("section", "painel entrevista");
       sec.setAttribute("aria-label", "Entrevista " + e.ordem);
+
+      var fundo = el("div", "fundo");
+      fundo.setAttribute("aria-hidden", "true");
+      sec.appendChild(fundo);
 
       var caixa = el("div", "entrevista__video");
       if (video) {
@@ -189,6 +216,8 @@
       if (!ok) texto.appendChild(el("p", "pendencia", "Aguardando autorização"));
       else if (!video) texto.appendChild(el("p", "pendencia", "Falta o link do vídeo"));
       sec.appendChild(texto);
+      aoChegar(caixa);
+      aoChegar(texto);
       trilho.insertBefore(sec, agenda);
     });
   }
@@ -207,6 +236,8 @@
     if (new Date() > new Date(s.dataset.evento + "T23:59:59")) {
       s.textContent = "Realizado";
       s.classList.remove("selo--destaque");
+      var risco = s.parentNode.querySelector(".risco");
+      if (risco) risco.classList.remove("risco");
     }
   });
 

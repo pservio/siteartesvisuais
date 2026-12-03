@@ -54,6 +54,7 @@ a { color: inherit; }
   position: relative;
   padding: 56px 24px;
   scroll-margin-top: var(--barra);
+  overflow-x: clip; /* o que entra pela direita não cria rolagem lateral */
 }
 .painel--creme { background: var(--creme); color: var(--terra); }
 /* foto do grupo em retícula (projeto e agenda, como no Figma) */
@@ -110,9 +111,13 @@ p + p { margin-top: 12px; }
 
 /* abertura */
 .abertura { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-/* foto em retícula creme; o botão ganha fundo para não perder contraste sobre ela */
+/* foto em retícula creme */
 .abertura { background-image: url("img/fundo-hero.webp"); background-position: center; background-size: cover; }
-.abertura .botao:not(:hover) { background: var(--creme); }
+/* botão com fundo creme; ao apontar, a cor preenche a partir da esquerda */
+.abertura .botao { position: relative; isolation: isolate; background: var(--creme); transition: color .35s; }
+.abertura .botao::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--terracota); transform: scaleX(0); transform-origin: left; }
+.abertura .botao:hover, .abertura .botao:focus-visible { background: var(--creme); color: var(--creme); }
+.abertura .botao:hover::before, .abertura .botao:focus-visible::before { transform: scaleX(1); }
 .abertura__logo { width: calc(250 * var(--u)); min-width: 160px; height: auto; margin-bottom: calc(48 * var(--u)); }
 .abertura__sub { font-size: max(18px, min(calc(40 * var(--u)), 6vw)); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-top: 16px; }
 
@@ -196,6 +201,8 @@ p + p { margin-top: 12px; }
 }
 /* ---------- entrevistas ---------- */
 .entrevista { display: grid; gap: 24px; align-content: center; }
+/* foto em retícula marrom escura: texto em creme */
+.entrevista { color: var(--creme); background: #3b2724 url("img/fundo-entrevistas.webp") center / cover no-repeat; }
 .entrevista__video {
   aspect-ratio: 16 / 9;
   width: 100%;
@@ -207,7 +214,6 @@ p + p { margin-top: 12px; }
   font-size: 14px;
 }
 .entrevista__video iframe { width: 100%; height: 100%; border: 0; }
-.entrevista .pendencia { border-color: var(--terracota); color: var(--terracota); }
 
 .setas { display: none; }
 
@@ -223,7 +229,7 @@ p + p { margin-top: 12px; }
   overflow: clip;
 }
 .horizontal .trilho { display: flex; height: 100%; will-change: transform; }
-.horizontal .painel { flex: 0 0 100%; height: 100%; padding: calc(40 * var(--u)) calc(80 * var(--u)); overflow: auto; }
+.horizontal .painel { flex: 0 0 100%; height: 100%; padding: calc(40 * var(--u)) calc(80 * var(--u)); overflow: hidden auto; }
 .horizontal .projeto { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(100 * var(--u)); padding-inline: calc(175 * var(--u)); align-content: safe center; }
 .horizontal .agenda { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(110 * var(--u)); padding-inline: calc(220 * var(--u)); align-content: safe center; }
 .horizontal .abertura { justify-content: safe center; }
@@ -247,6 +253,59 @@ p + p { margin-top: 12px; }
 }
 .setas button { width: 36px; height: 36px; border: 0; background: var(--creme); color: var(--terra); font-size: 18px; cursor: pointer; }
 .setas button:disabled { opacity: .35; cursor: default; }
+
+/* ---------- animações (escolhidas no mostruário) ---------- */
+@keyframes subir { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes direita { from { opacity: 0; transform: translateX(160px); } to { opacity: 1; transform: none; } }
+@keyframes zoom { from { transform: scale(1); } to { transform: scale(1.14); } }
+@keyframes vez { 0%, 12% { opacity: 1; transform: scale(1.06); } 18%, 100% { opacity: .5; transform: none; } }
+@keyframes riscar { from { background-size: 0 .1em; } }
+
+/* sublinhado do próximo evento */
+.risco { background: linear-gradient(var(--ambar), var(--ambar)) left bottom / 100% .1em no-repeat; }
+
+/* classes aplicadas pelo JS quando o item entra na tela */
+.espera { opacity: 0; }
+.espera .risco { background-size: 0 .1em; }
+.chegou { animation: direita .8s both cubic-bezier(.2, .7, .2, 1); }
+.foto.chegou { animation: subir .6s both; }
+.chegou .risco { animation: riscar 1.4s .9s both ease-in-out; }
+
+.fundo { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* abertura: um elemento depois do outro */
+  .abertura__logo, .abertura h1, .abertura__sub, .abertura .botao { animation: subir .7s both cubic-bezier(.2, .7, .2, 1); }
+  .abertura h1 { animation-delay: .22s; }
+  .abertura__sub { animation-delay: .44s; }
+  .abertura .botao { animation-delay: .66s; }
+  .abertura .botao::before { transition: transform .35s ease; }
+
+  /* zoom lento: uma cópia da foto de fundo, recortada pela moldura .fundo */
+  .painel { isolation: isolate; }
+  .fundo { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .fundo::before { content: ""; position: absolute; inset: 0; animation: zoom 14s ease-in-out infinite alternate; }
+  .abertura .fundo::before { background: url("img/fundo-hero.webp") center / cover; }
+  .painel--vinho .fundo::before { background: url("img/fundo-grupo.webp?v=2") center 30% / cover; }
+  .entrevista .fundo::before { background: url("img/fundo-entrevistas.webp") center / cover; }
+
+  /* oito pilares: destaque em rodízio */
+  .pilares li { opacity: .5; transform-origin: left; animation: vez 6.4s infinite; }
+  .pilares li:nth-child(2) { animation-delay: .8s; }
+  .pilares li:nth-child(3) { animation-delay: 1.6s; }
+  .pilares li:nth-child(4) { animation-delay: 2.4s; }
+  .pilares li:nth-child(5) { animation-delay: 3.2s; }
+  .pilares li:nth-child(6) { animation-delay: 4s; }
+  .pilares li:nth-child(7) { animation-delay: 4.8s; }
+  .pilares li:nth-child(8) { animation-delay: 5.6s; }
+
+  /* foto apontada se aproxima */
+  .foto img { transition: transform .5s ease; }
+  .foto:focus-visible img { transform: scale(1.12); }
+  @media (hover: hover) { .foto:hover img { transform: scale(1.12); } }
+}
+/* em telas estreitas a foto vinho fica parada, inteira, no pé do painel */
+@media (max-width: 899px) { .painel--vinho .fundo { display: none; } }
 
 @media (max-width: 600px) {
   .barra__previa span { display: none; }

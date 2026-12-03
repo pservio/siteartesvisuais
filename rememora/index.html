@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="rememora.css?v=6" />
+<link rel="stylesheet" href="rememora.css?v=8" />
 </head>
 <body>
 
@@ -23,6 +23,7 @@
     <div class="trilho" id="trilho">
 
       <section class="painel painel--creme abertura" id="abertura" aria-labelledby="titulo">
+        <div class="fundo" aria-hidden="true"></div>
         <img class="abertura__logo" src="img/logo.png" alt="Logo: 50 anos, com uma câmera fotográfica" width="560" height="419" />
         <h1 id="titulo">R.E.M.E.M.O.R.A.</h1>
         <p class="abertura__sub">50 anos de arte, memórias e permanência<br />Licenciatura em Artes Visuais · UFMA</p>
@@ -30,6 +31,7 @@
       </section>
 
       <section class="painel painel--vinho projeto" id="projeto" aria-label="O projeto">
+        <div class="fundo" aria-hidden="true"></div>
         <div>
           <p class="rotulo">O projeto</p>
           <h2>Como preservar uma história que continua sendo construída?</h2>
@@ -62,6 +64,7 @@
       <!-- Grade de fotos e entrevistas: montadas por rememora.js a partir da planilha -->
 
       <section class="painel painel--vinho agenda" id="agenda" aria-label="Agenda e contato">
+        <div class="fundo" aria-hidden="true"></div>
         <div>
           <p class="rotulo">Agenda</p>
           <article>
@@ -72,7 +75,7 @@
           </article>
           <article>
             <span class="selo selo--destaque" data-evento="2026-12-11">Próximo evento</span>
-            <h2>Exposição “R.E.M.E.M.O.R.A.: 50 Anos de Arte, Memórias e Permanência”</h2>
+            <h2><span class="risco">Exposição “R.E.M.E.M.O.R.A.: 50 Anos de Arte, Memórias e Permanência”</span></h2>
             <p>11 de dezembro de 2026 · Eira Ateliê, São Luís (MA)</p>
           </article>
         </div>
@@ -97,6 +100,6 @@
   <button type="button" id="proximo" aria-label="Próximo painel">→</button>
 </nav>
 
-<script src="rememora.js?v=4"></script>
+<script src="rememora.js?v=6"></script>
 </body>
 </html>
