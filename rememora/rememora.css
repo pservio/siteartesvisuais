@@ -56,11 +56,20 @@ a { color: inherit; }
   scroll-margin-top: var(--barra);
 }
 .painel--creme { background: var(--creme); color: var(--terra); }
+/* foto do grupo em retícula (projeto e agenda, como no Figma) */
 .painel--vinho {
   color: var(--creme);
-  background:
-    radial-gradient(rgba(0, 0, 0, .28) 1.2px, transparent 1.6px) 0 0 / 7px 7px,
-    var(--vinho);
+  background: #500a0f url("img/fundo-grupo.webp") center 30% / cover no-repeat;
+}
+/* telas estreitas: o painel fica alto, então a foto vai inteira no pé, sem ampliar */
+@media (max-width: 899px) {
+  .painel--vinho {
+    padding-bottom: calc(62.5vw + 16px);
+    background:
+      linear-gradient(#500a0f, transparent) left 0 bottom calc(62.5vw - 64px) / 100% 64px no-repeat,
+      url("img/fundo-grupo.webp") bottom / 100% auto no-repeat,
+      #500a0f;
+  }
 }
 
 h1, h2, h3, .pilares {
