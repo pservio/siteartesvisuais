@@ -110,6 +110,9 @@ p + p { margin-top: 12px; }
 
 /* abertura */
 .abertura { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+/* foto em retícula creme; o botão ganha fundo para não perder contraste sobre ela */
+.abertura { background-image: url("img/fundo-hero.webp"); background-position: center; background-size: cover; }
+.abertura .botao:not(:hover) { background: var(--creme); }
 .abertura__logo { width: calc(250 * var(--u)); min-width: 160px; height: auto; margin-bottom: calc(48 * var(--u)); }
 .abertura__sub { font-size: max(18px, min(calc(40 * var(--u)), 6vw)); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-top: 16px; }
 
