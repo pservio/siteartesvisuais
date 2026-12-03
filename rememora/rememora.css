@@ -146,28 +146,25 @@ p + p { margin-top: 12px; }
 }
 
 /* ---------- grade de fotos ---------- */
+/* vertical: linhas justificadas; --r é a proporção de cada foto */
 .grade {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: 4px;
   padding: 4px;
   background: var(--terra);
 }
+.grade::after { content: ""; flex: 1000 1 0; }
 .foto {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 0;
+  flex: var(--r) 1 calc(var(--r) * 190px);
   min-width: 0;
-  aspect-ratio: 1;
-  background: #1d1513;
+  aspect-ratio: var(--r);
   color: var(--creme);
   overflow: hidden;
 }
-/* contain: nunca corta o crédito impresso na foto */
-.foto img { width: 100%; height: 100%; object-fit: contain; }
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .foto figcaption {
   position: absolute;
   inset: auto 0 0 0;
@@ -175,7 +172,14 @@ p + p { margin-top: 12px; }
   background: rgba(29, 21, 19, .86);
   font-size: 12px;
   line-height: 1.4;
+  opacity: 0; /* continua lida por leitores de tela */
+  transition: opacity .2s;
 }
+/* a legenda aparece ao passar o mouse, tocar na foto ou chegar nela pelo teclado */
+@media (hover: hover) { .foto:hover figcaption { opacity: 1; } }
+@media (hover: none) { .foto:focus figcaption { opacity: 1; } }
+.foto:focus-visible { outline-offset: -3px; }
+.foto:focus-visible figcaption { opacity: 1; }
 .foto__ano {
   position: absolute;
   top: 0;
@@ -187,10 +191,6 @@ p + p { margin-top: 12px; }
   font-weight: 800;
   font-size: max(14px, calc(18 * var(--u)));
 }
-.foto--pendente { border: 2px dashed rgba(249, 242, 218, .35); text-align: center; padding: 12px; }
-.foto--pendente strong { font-size: max(16px, calc(26 * var(--u))); line-height: 1.2; }
-.foto--pendente span:not(.foto__ano) {font-size: 12px; color: var(--ambar); margin-top: 6px; }
-
 /* ---------- entrevistas ---------- */
 .entrevista { display: grid; gap: 24px; align-content: center; }
 .entrevista__video {
@@ -224,8 +224,9 @@ p + p { margin-top: 12px; }
 .horizontal .projeto { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(100 * var(--u)); padding-inline: calc(175 * var(--u)); align-content: safe center; }
 .horizontal .agenda { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(110 * var(--u)); padding-inline: calc(220 * var(--u)); align-content: safe center; }
 .horizontal .abertura { justify-content: safe center; }
-.horizontal .grade { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); padding: 4px; overflow: hidden; }
-.horizontal .foto { aspect-ratio: auto; }
+.horizontal .grade { display: block; position: relative; padding: 0; overflow: hidden; }
+.horizontal .grade::after { display: none; }
+.horizontal .foto { position: absolute; aspect-ratio: auto; }
 .horizontal .entrevista { grid-template-columns: 750fr 300fr; align-content: center; align-items: center; gap: calc(30 * var(--u)); padding-inline: calc(180 * var(--u)); }
 
 .horizontal .setas {
